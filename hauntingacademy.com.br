@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Haunting Academy - Python Gratuito 👻🐍</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #0a0a0a;
+      color: #d0d0d0;
+      line-height: 1.6;
+    }
+    header {
+      background: #000;
+      padding: 1rem 5%;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 15px rgba(159,0,255,0.3);
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .logo {
+      font-size: 2.1rem;
+      font-weight: bold;
+      color: #9f00ff;
+      text-shadow: 0 0 12px #9f00ff;
+    }
+    .menu {
+      display: flex;
+      gap: 2.2rem;
+    }
+    .menu a {
+      color: #ccc;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+    .menu a:hover { color: #9f00ff; text-shadow: 0 0 10px #9f00ff; }
+
+    /* Hamburger */
+    .hamburger { display: none; font-size: 2rem; color: #9f00ff; cursor: pointer; }
+    @media (max-width: 768px) {
+      .menu { 
+        display: none; 
+        flex-direction: column;
+        position: absolute;
+        top: 100%; left: 0; right: 0;
+        background: #111;
+        padding: 2rem;
+        text-align: center;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.8);
+      }
+      .menu.active { display: flex; }
+      .hamburger { display: block; }
+      .hero h1 { font-size: 3.2rem; }
+      .hero p  { font-size: 1.3rem; }
+    }
+
+    .hero {
+      background: linear-gradient(rgba(0,0,0,0.82), rgba(20,0,40,0.75)), url('https://images.unsplash.com/photo-1555066931-bf19c9d7fd23?auto=format&fit=crop&q=80&w=2070') center/cover no-repeat;
+      height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+    }
+    .hero-content h1 {
+      font-size: 5.2rem;
+      margin-bottom: 1.4rem;
+      text-shadow: 3px 3px 20px black, 0 0 25px #9f00ff;
+    }
+    .hero-content p {
+      font-size: 1.7rem;
+      margin-bottom: 2.8rem;
+      max-width: 780px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .btn {
+      background: #9f00ff;
+      color: white;
+      padding: 1.1rem 2.8rem;
+      border: none;
+      border-radius: 50px;
+      font-size: 1.35rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.4s;
+      box-shadow: 0 0 18px rgba(159,0,255,0.65);
+    }
+    .btn:hover {
+      background: #7f00cc;
+      transform: translateY(-6px);
+      box-shadow: 0 12px 35px rgba(159,0,255,0.55);
+    }
+
+    .section { padding: 7rem 5%; max-width: 1400px; margin: 0 auto; }
+    h2 {
+      text-align: center;
+      font-size: 3.4rem;
+      margin-bottom: 4.5rem;
+      color: #9f00ff;
+      text-shadow: 0 0 12px #9f00ff;
+    }
+
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2.2rem;
+    }
+    .card {
+      background: #111;
+      border-radius: 16px;
+      overflow: hidden;
+      text-align: center;
+      transition: all 0.4s;
+      border: 1px solid #333;
+    }
+    .card:hover {
+      transform: translateY(-16px);
+      box-shadow: 0 22px 45px rgba(159,0,255,0.28);
+      border-color: #9f00ff;
+    }
+    .card img { width:100%; height:220px; object-fit:cover; }
+    .card h3 { padding:1.6rem; font-size:1.6rem; color:#eee; }
+
+    .course-highlight { background: #0f0f1a; }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 2.8rem;
+    }
+    .course-card {
+      background: #111;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #222;
+      transition: all 0.3s;
+    }
+    .course-card:hover { border-color: #9f00ff; box-shadow: 0 10px 30px rgba(159,0,255,0.2); }
+    .course-card img { width:100%; height:290px; object-fit:cover; background:#000; }
+    .info { padding:2rem; }
+    .duration {
+      font-size:1.45rem;
+      color: #00ff9f;
+      font-weight:bold;
+      margin:1rem 0;
+    }
+
+    footer {
+      background:#000;
+      padding:5rem 5%;
+      text-align:center;
+      color:#777;
+      border-top:1px solid #222;
+    }
+    footer i {
+      font-size:2.2rem;
+      margin:0 1.8rem;
+      color:#9f00ff;
+      transition:0.3s;
+    }
+    footer i:hover { color:#00ff9f; transform:scale(1.2); }
+
+    .ghost-icon::before { content:"👻 "; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <div class="logo ghost-icon">Haunting Academy 🐍</div>
+      <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+      <div class="menu" id="menu">
+        <a href="#">Home</a>
+        <a href="#">Curso Python</a>
+        <a href="#">Módulos</a>
+        <a href="#">Projetos</a>
+        <a href="#">Contato</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Python do Zero ao Job</h1>
+      <p>Cursos 100% gratuitos que assombram a falta de oportunidade. Aprenda a linguagem mais demandada de 2026 no seu ritmo — sem pagar nada. Feito pro RJ e pra quem tá na luta real!</p>
+      <a href="#curso-principal" class="btn">Começar Gratuitamente Agora</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Módulos Principais</h2>
+    <div class="categories">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1555066931-bf19c9d7fd23?auto=format&fit=crop&q=80" alt="Básico Python">
+        <h3>Básico Python</h3>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=800" alt="Intermediário">
+        <h3>Intermediário + Funções</h3>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80" alt="Avançado">
+        <h3>Avançado + POO</h3>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&q=80" alt="Projetos Reais">
+        <h3>Projetos Reais</h3>
+      </div>
+    </div>
+  </section>
+
+  <section class="section course-highlight" id="curso-principal">
+    <h2>Curso em Destaque: Python do Zero ao Job</h2>
+    <div class="products">
+      <div class="course-card">
+        <img src="https://images.unsplash.com/photo-1555066931-bf19c9d7fd23?auto=format&fit=crop&q=80" alt="Python Completo">
+        <div class="info">
+          <h3>Python Completo - Do Zero ao Freelance</h3>
+          <div class="duration">40+ horas • Certificado Grátis</div>
+          <p>Do básico (variáveis, loops) até projetos reais (bots, automação, intro a IA). Feito pra quem quer emprego rápido ou renda extra no RJ.</p>
+          <a href="#" class="btn">Acessar Curso Gratuito</a>
+        </div>
+      </div>
+
+      <div class="course-card">
+        <img src="https://images.unsplash.com/photo-1558494949-ef0d7d0d0e8e?auto=format&fit=crop&q=80" alt="IA com Python">
+        <div class="info">
+          <h3>IA com Python (Bônus)</h3>
+          <div class="duration">10 horas • Grátis</div>
+          <p>Use APIs de IA, prompts avançados e automação simples. Comece a ganhar dinheiro com IA hoje.</p>
+          <a href="#" class="btn">Acessar Bônus</a>
+        </div>
+      </div>
+
+      <div class="course-card">
+        <img src="https://images.unsplash.com/photo-1551288049-b1f9d0e66599?auto=format&fit=crop&q=80" alt="Análise de Dados">
+        <div class="info">
+          <h3>Análise de Dados com Python</h3>
+          <div class="duration">15 horas • Grátis</div>
+          <p>Pandas, automação de Excel, dashboards — abre portas pra vagas de R$4k+ no mercado atual.</p>
+          <a href="#" class="btn">Acessar Curso</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Haunting Academy • Rio de Janeiro • Feito pra quem realmente precisa de uma chance</p>
+    <div style="margin:2rem 0;">
+      <a href="https://wa.me/5521SEUNUMERO"><i class="fab fa-whatsapp"></i></a>
+      <a href="https://instagram.com/hauntingacademy"><i class="fab fa-instagram"></i></a>
+      <a href="https://t.me/hauntingacademy"><i class="fab fa-telegram"></i></a>
+    </div>
+    <p>WhatsApp: (21) seu-número-aqui | @hauntingacademy</p>
+  </footer>
+
+  <script>
+    const ham = document.getElementById('hamburger');
+    const menu = document.getElementById('menu');
+    ham.addEventListener('click', () => {
+      menu.classList.toggle('active');
+    });
+  </script>
+
+</body>
+</html>
